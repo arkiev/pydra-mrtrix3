@@ -1,11 +1,10 @@
 # Auto-generated from MRtrix C++ command with '__print_pydra_code__' secret option
 
-import typing as ty
 from pathlib import Path  # noqa: F401
 from fileformats.generic import File, Directory  # noqa: F401
-from fileformats.medimage_mrtrix3 import ImageIn, ImageOut, Tracks  # noqa: F401
+from fileformats.medimage_mrtrix3 import ImageIn  # noqa: F401
 from pydra.compose import shell
-from pydra.utils.typing import MultiInputObj
+from pydra.utils.typing import MultiInputObj  # noqa: F401
 
 
 @shell.define
@@ -61,15 +60,26 @@ class TransformConvert(shell.Task["TransformConvert.Outputs"]):
 
     executable = "transformconvert"
 
-    # Arguments
-    input: MultiInputObj[ty.Any] = shell.arg(
+    # Arguments — flirt_import usage:
+    # transformconvert <mat> <flirt_in> <flirt_ref> flirt_import <out_file>
+    input_matrix: File = shell.arg(
         argstr="",
         position=1,
-        help="""the input(s) for the specified operation""",
+        help="""the input transformation matrix (e.g. from FSL flirt)""",
+    )
+    flirt_in: ImageIn = shell.arg(
+        argstr="",
+        position=2,
+        help="""the image used as the -in input to flirt""",
+    )
+    flirt_ref: ImageIn = shell.arg(
+        argstr="",
+        position=3,
+        help="""the image used as the -ref input to flirt""",
     )
     operation: str = shell.arg(
         argstr="",
-        position=2,
+        position=4,
         help="""the operation to perform; one of: flirt_import, itk_import""",
         allowed_values=["flirt_import", "itk_import"],
     )
@@ -112,7 +122,7 @@ class TransformConvert(shell.Task["TransformConvert.Outputs"]):
     class Outputs(shell.Outputs):
         out_file: File = shell.outarg(
             argstr="",
-            position=3,
+            position=5,
             path_template="out_file.txt",
             help="""the output transformation matrix.""",
         )

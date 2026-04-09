@@ -86,7 +86,7 @@ class TckMap(shell.Task["TckMap.Outputs"]):
     executable = "tckmap"
 
     # Arguments
-    tracks: File = shell.arg(
+    tracks: Tracks = shell.arg(
         argstr="",
         position=1,
         help="""the input track file.""",
@@ -100,7 +100,7 @@ class TckMap(shell.Task["TckMap.Outputs"]):
         argstr="-template",
         help="""an image file to be used as a template for the output (the output image will have the same transform and field of view).""",
     )
-    vox: list[float] | None = shell.arg(
+    vox: float | list[float] | None = shell.arg(
         default=None,
         argstr="-vox",
         help="""provide either an isotropic voxel size (in mm), or comma-separated list of 3 voxel dimensions.""",

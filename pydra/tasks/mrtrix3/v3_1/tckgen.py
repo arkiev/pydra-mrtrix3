@@ -101,11 +101,6 @@ class TckGen(shell.Task["TckGen.Outputs"]):
         position=1,
         help="""The image containing the source data. The type of image data required depends on the algorithm used (see Description section).""",
     )
-    tracks: Tracks = shell.arg(
-        argstr="",
-        position=2,
-        help="""the output file containing the tracks generated.""",
-    )
 
     # Options
     algorithm: str | None = shell.arg(
@@ -350,6 +345,12 @@ class TckGen(shell.Task["TckGen.Outputs"]):
     )
 
     class Outputs(shell.Outputs):
+        tracks: Tracks = shell.outarg(
+            argstr="",
+            position=2,
+            path_template="tracks.tck",
+            help="""the output file containing the tracks generated.""",
+        )
         output_seeds: File | bool | None = shell.outarg(
             default=None,
             argstr="-output_seeds",

@@ -1,6 +1,6 @@
 # Auto-generated from MRtrix C++ command with '__print_pydra_code__' secret option
 
-import typing as ty
+
 from pathlib import Path  # noqa: F401
 from fileformats.generic import File, Directory  # noqa: F401
 from fileformats.medimage_mrtrix3 import ImageIn, ImageOut, Tracks  # noqa: F401
@@ -62,10 +62,22 @@ class MtNormalise(shell.Task["MtNormalise.Outputs"]):
     executable = "mtnormalise"
 
     # Arguments
-    input_output: MultiInputObj[ty.Any] = shell.arg(
+    fod_wm: ImageIn = shell.arg(
         argstr="",
         position=1,
-        help="""list of all input and output tissue compartment files (see example usage).""",
+        help="""input WM FOD image""",
+    )
+    fod_gm: ImageIn | None = shell.arg(
+        argstr="",
+        position=3,
+        default=None,
+        help="""input GM FOD image (optional)""",
+    )
+    fod_csf: ImageIn | None = shell.arg(
+        argstr="",
+        position=5,
+        default=None,
+        help="""input CSF FOD image (optional)""",
     )
 
     # Options
@@ -132,6 +144,26 @@ class MtNormalise(shell.Task["MtNormalise.Outputs"]):
     )
 
     class Outputs(shell.Outputs):
+        fod_wm_norm: ImageOut = shell.outarg(
+            argstr="",
+            position=2,
+            path_template="wmfod_norm.mif",
+            help="""output normalised WM FOD image""",
+        )
+        fod_gm_norm: ImageOut | None = shell.outarg(
+            argstr="",
+            position=4,
+            path_template="gmfod_norm.mif",
+            default=None,
+            help="""output normalised GM FOD image (optional)""",
+        )
+        fod_csf_norm: ImageOut | None = shell.outarg(
+            argstr="",
+            position=6,
+            path_template="csffod_norm.mif",
+            default=None,
+            help="""output normalised CSF FOD image (optional)""",
+        )
         check_norm: ImageOut | bool | None = shell.outarg(
             default=None,
             argstr="-check_norm",
