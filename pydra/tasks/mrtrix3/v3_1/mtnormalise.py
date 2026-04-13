@@ -67,17 +67,15 @@ class MtNormalise(shell.Task["MtNormalise.Outputs"]):
         position=1,
         help="""input WM FOD image""",
     )
-    fod_gm: ImageIn | None = shell.arg(
+    fod_gm: ImageIn = shell.arg(
         argstr="",
         position=3,
-        default=None,
-        help="""input GM FOD image (optional)""",
+        help="""input GM FOD image""",
     )
-    fod_csf: ImageIn | None = shell.arg(
+    fod_csf: ImageIn = shell.arg(
         argstr="",
         position=5,
-        default=None,
-        help="""input CSF FOD image (optional)""",
+        help="""input CSF FOD image""",
     )
 
     # Options
@@ -150,19 +148,17 @@ class MtNormalise(shell.Task["MtNormalise.Outputs"]):
             path_template="wmfod_norm.mif",
             help="""output normalised WM FOD image""",
         )
-        fod_gm_norm: ImageOut | None = shell.outarg(
+        fod_gm_norm: ImageOut = shell.outarg(
             argstr="",
             position=4,
             path_template="gmfod_norm.mif",
-            default=None,
-            help="""output normalised GM FOD image (optional)""",
+            help="""output normalised GM FOD image""",
         )
-        fod_csf_norm: ImageOut | None = shell.outarg(
+        fod_csf_norm: ImageOut = shell.outarg(
             argstr="",
             position=6,
             path_template="csffod_norm.mif",
-            default=None,
-            help="""output normalised CSF FOD image (optional)""",
+            help="""output normalised CSF FOD image""",
         )
         check_norm: ImageOut | bool | None = shell.outarg(
             default=None,

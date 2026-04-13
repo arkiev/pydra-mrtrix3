@@ -88,16 +88,14 @@ class Dwi2Fod(shell.Task["Dwi2Fod.Outputs"]):
         position=3,
         help="""input WM tissue response function""",
     )
-    response_gm: File | None = shell.arg(
+    response_gm: File = shell.arg(
         argstr="",
         position=5,
-        default=None,
         help="""input GM tissue response function (msmt_csd only)""",
     )
-    response_csf: File | None = shell.arg(
+    response_csf: File = shell.arg(
         argstr="",
         position=7,
-        default=None,
         help="""input CSF tissue response function (msmt_csd only)""",
     )
 
@@ -229,18 +227,16 @@ WARNING: note that, even though the b=0 volumes are never referred to as a 'shel
             path_template="wmfod.mif",
             help="""output WM FOD image""",
         )
-        fod_gm: ImageOut | None = shell.outarg(
+        fod_gm: ImageOut = shell.outarg(
             argstr="",
             position=6,
             path_template="gmfod.mif",
-            default=None,
             help="""output GM FOD image (msmt_csd only)""",
         )
-        fod_csf: ImageOut | None = shell.outarg(
+        fod_csf: ImageOut = shell.outarg(
             argstr="",
             position=8,
             path_template="csffod.mif",
-            default=None,
             help="""output CSF FOD image (msmt_csd only)""",
         )
         predicted_signal: ImageOut | bool | None = shell.outarg(

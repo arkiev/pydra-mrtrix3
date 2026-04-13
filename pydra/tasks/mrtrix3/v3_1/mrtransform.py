@@ -153,10 +153,11 @@ class MrTransform(shell.Task["MrTransform.Outputs"]):
         argstr="-directions",
         help="""directions defining the number and orientation of the apodised point spread functions used in FOD reorientation (Default: 300 directions)""",
     )
-    reorient_fod: bool = shell.arg(
-        default=False,
-        argstr="-reorient_fod",
-        help="""specify whether to perform FOD reorientation. This is required if the number of volumes in the 4th dimension corresponds to the number of coefficients in an antipodally symmetric spherical harmonic series with lmax >= 2 (i.e. 6, 15, 28, 45, 66 volumes).""",
+    reorient_fod: str | None = shell.arg(
+        default=None,
+        argstr="-reorient_fod {reorient_fod}",
+        help="""specify whether to perform FOD reorientation. Must be 'yes' or 'no'. Required if the number of volumes corresponds to SH coefficients (6, 15, 28, 45, 66 volumes).""",
+        allowed_values=["yes", "no"],
     )
 
     # DW gradient table import options:
